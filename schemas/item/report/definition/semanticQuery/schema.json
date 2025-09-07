@@ -1,5 +1,5 @@
 {
-    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/semanticQuery/1.2.0/schema.json",
+    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/semanticQuery/1.3.0/schema.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "Semantic Query",
     "description": "Defines shared definitions for queries and filters.",
@@ -841,6 +841,19 @@
                     "description": "Number of points per sparkline",
                     "type": "number",
                     "const": 52
+                },
+                "ApplyCalculationGroupTo": {
+                    "description": "The granularity of the sparkline measure in the calculation group evaluation. This determines whether the\ncalculation group should apply to the entire sparkline or to each value of the sparkline. Defaults to entire\nsparkline (\"Sparkline\")",
+                    "default": "Sparkline",
+                    "type": "string",
+                    "anyOf": [
+                        {
+                            "const": "Sparkline"
+                        },
+                        {
+                            "const": "Point"
+                        }
+                    ]
                 }
             },
             "additionalProperties": false,
@@ -1556,6 +1569,7 @@
                     "description": "Expression over which to sort the results."
                 },
                 "Direction": {
+                    "$ref": "#/definitions/SortDirection",
                     "description": "Indicates the direction to sort."
                 }
             },
@@ -1563,6 +1577,19 @@
             "required": [
                 "Direction",
                 "Expression"
+            ]
+        },
+        "SortDirection": {
+            "type": "number",
+            "anyOf": [
+                {
+                    "const": 1,
+                    "description": "Ascending"
+                },
+                {
+                    "const": 2,
+                    "description": "Descending"
+                }
             ]
         },
         "EntitySource": {
