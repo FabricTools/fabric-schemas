@@ -1,5 +1,5 @@
 {
-    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/formattingObjectDefinitions/1.3.0/schema.json",
+    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/formattingObjectDefinitions/1.4.0/schema.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "Formatting Object Definitions",
     "description": "Defines shared definitions for report object formatting.",
@@ -52,7 +52,7 @@
                 },
                 "highlightMatching": {
                     "description": "Describes how the Selector should behave towards Highlighted Values within the Scope matched by that Selector.",
-                    "default": "ValuesOnly",
+                    "default": 0,
                     "type": "number",
                     "anyOf": [
                         {
@@ -71,7 +71,7 @@
                 },
                 "hierarchyMatching": {
                     "description": "Describes how the selector matches hierarchy values.\nThis also changes how the query is generated for {@link DataViewScopeWildcard} selectors.\nNow those selectors can produce scopedValues for the level those match.\n\nThere are two ways that we can match values in the hierarchy:\n1.",
-                    "default": "`HierarchyMatching.Full` - Only leaf levels are matched.\r\nUses the values array which exits only for the last level {@link DataViewMatrixNode.values }\r\n\r\n2. {@link `HierarchyMatching.Partial`} - Can match any specific level. Which works two different ways:\r\n\r\n- Getting the value from the subtotal if we match the whole hierarchy.\r\n\r\n- Getting the value from scoped values if match specific level {@link DataViewMatrixNode.nodeValues }.\r\n\r\n(Using {@link DataViewScopeWildcard }).",
+                    "default": "`HierarchyMatching.Full` - Only leaf levels are matched.\nUses the values array which exits only for the last level {@link DataViewMatrixNode.values }\n\n2. {@link `HierarchyMatching.Partial`} - Can match any specific level. Which works two different ways:\n\n- Getting the value from the subtotal if we match the whole hierarchy.\n\n- Getting the value from scoped values if match specific level {@link DataViewMatrixNode.nodeValues }.\n\n(Using {@link DataViewScopeWildcard }).",
                     "type": "number",
                     "anyOf": [
                         {
@@ -96,13 +96,13 @@
             "properties": {
                 "scopeId": {
                     "description": "Defines the intersection of scopes. For example - product color = red.",
-                    "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/QueryExpressionContainer"
+                    "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
                 },
                 "wildcard": {
                     "description": "Defines a match against all instances of a given DataView scope. Does not match Subtotals.\nDeprecated: - Use roles instead.",
                     "type": "array",
                     "items": {
-                        "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/QueryExpressionContainer"
+                        "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
                     }
                 },
                 "roles": {
@@ -116,7 +116,7 @@
                     "description": "Matches against the totals and subtotals.",
                     "type": "array",
                     "items": {
-                        "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/QueryExpressionContainer"
+                        "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
                     }
                 },
                 "dataViewWildcard": {
