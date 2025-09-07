@@ -1,6 +1,6 @@
-# fabric-item-schemas
+# fabric-schemas
 
-Provides git diff/history views of all Fabric item definition schemas at <https://github.com/microsoft/json-schemas/tree/main/fabric/item>.
+Provides git diff/history views of all Fabric json schemas at <https://github.com/microsoft/json-schemas/tree/main/fabric>.
 
 Unlike the original schemas, which are versioned side-by-side, this repository maintains the version history of the schemas in a single file. This allows for easier comparison of changes over time.
 
