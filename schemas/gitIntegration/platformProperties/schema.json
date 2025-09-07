@@ -22,7 +22,11 @@
         "description": {
           "type": "string",
           "description": "Verbal description of the item, as written by the author"
-        }
+        },
+    		"sensitivityLabelId": {
+    		  "type": "string",
+              "description": "Unique identifier for the sensitivity label applied to the item"
+    		}
       },
       "required": ["type", "displayName"]
     },
