@@ -1,5 +1,5 @@
 {
-    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.3.0/schema.json",
+    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "Bookmark",
     "description": "Defines a bookmark that captures the state of a report.",
@@ -8,7 +8,7 @@
         "$schema": {
             "description": "Defines the schema to use for an item.",
             "type": "string",
-            "const": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.3.0/schema.json"
+            "const": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json"
         },
         "displayName": {
             "description": "Display name for the bookmark.",
@@ -148,11 +148,11 @@
                 },
                 "filter": {
                     "description": "Defines a filter element as a partial query structure",
-                    "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/FilterDefinition"
+                    "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/FilterDefinition"
                 },
                 "expression": {
                     "description": "Holds a single expression and associated metadata.\nName, NativeReferenceName, and Annotations may be specified for any expression.\nEach other property represents a specific type of expression and exactly one of these other properties must be specified.",
-                    "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/QueryExpressionContainer"
+                    "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
                 },
                 "restatement": {
                     "type": "string"
@@ -196,14 +196,197 @@
                 },
                 "cachedDisplayNames": {
                     "type": "array",
-                    "items": {}
+                    "items": {
+                        "$ref": "#/definitions/FilterLabelIdPair"
+                    }
                 },
-                "filterExpressionMetadata": {}
+                "filterExpressionMetadata": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/FilterExpressionMetadata"
+                        },
+                        {
+                            "$ref": "#/definitions/DecomposedFilterExpressionMetadata"
+                        }
+                    ]
+                }
             },
             "additionalProperties": false,
             "required": [
                 "name"
             ]
+        },
+        "FilterLabelIdPair": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/DataRepetitionSelector"
+                },
+                "displayName": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "displayName",
+                "id"
+            ]
+        },
+        "FilterExpressionMetadata": {
+            "type": "object",
+            "properties": {
+                "expressions": {
+                    "description": "Fields on which the filter is applied (which have group-on keys).",
+                    "type": "array",
+                    "items": {
+                        "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
+                    }
+                },
+                "cachedValueItems": {
+                    "description": "Defines the filter on the group-on key that is applied for the field.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/IdentityValueMap"
+                    }
+                },
+                "jsonFilter": {
+                    "description": "Json filter metadata.",
+                    "type": "object",
+                    "properties": {
+                        "filterType": {
+                            "description": "Type of json filter."
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                        "filterType"
+                    ]
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "expressions"
+            ]
+        },
+        "IdentityValueMap": {
+            "type": "object",
+            "properties": {
+                "identities": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/DataRepetitionSelector"
+                    }
+                },
+                "valueMap": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^[0-9]+$": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "identities",
+                "valueMap"
+            ]
+        },
+        "DecomposedFilterExpressionMetadata": {
+            "type": "object",
+            "properties": {
+                "decomposedIdentities": {
+                    "description": "Defines the group-on key fields and the filters applied on them.",
+                    "$ref": "#/definitions/DecomposedIdentities"
+                },
+                "expressions": {
+                    "description": "Original fields (which have group-on keys) used in the filter.",
+                    "type": "array",
+                    "items": {}
+                },
+                "valueMap": {
+                    "description": "Matches the index in decomposedIdentities with the queryRef for an expression.",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "patternProperties": {
+                            "^[0-9]+$": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "jsonFilter": {
+                    "description": "Json filter metadata.",
+                    "type": "object",
+                    "properties": {
+                        "filterType": {
+                            "description": "Type of json filter."
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                        "filterType"
+                    ]
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "expressions"
+            ]
+        },
+        "DecomposedIdentities": {
+            "type": "object",
+            "properties": {
+                "values": {
+                    "description": "`values` have 3 levels\noutermost level:\n - for SelectorsByColumn[], it's the number of selectors in this array\n - for FilterExpressionMetadata, it's the number of cachedValueItems.\nsecond level:\n  - for SelectorsByColumn, it is the number of scopedIdentities in the particular SelectorsByColumn\n  - for FilterExpressionMetadata, it is the number of identities in a cachedValueItem\ninnermost level:\n  - the key is the index of the column structure of scopedIdentity in `columns` list;\n  - the the value is the expressions list in one identity",
+                    "type": "array",
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "patternProperties": {
+                                "^[0-9]+$": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "columns": {
+                    "description": "Defines the set of group-on key columns.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/DecomposedTree<QueryExpressionContainer>"
+                    }
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "columns",
+                "values"
+            ]
+        },
+        "DecomposedTree<QueryExpressionContainer>": {
+            "type": "object",
+            "properties": {
+                "left": {
+                    "$ref": "#/definitions/DecomposedTree<QueryExpressionContainer>"
+                },
+                "right": {
+                    "$ref": "#/definitions/DecomposedTree<QueryExpressionContainer>"
+                },
+                "value": {
+                    "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
+                }
+            },
+            "additionalProperties": false
         },
         "SectionState": {
             "type": "object",
@@ -277,7 +460,7 @@
                     "description": "Updated ordering of data.",
                     "type": "array",
                     "items": {
-                        "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/QuerySortClause"
+                        "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QuerySortClause"
                     }
                 },
                 "activeProjections": {
@@ -298,14 +481,25 @@
                 },
                 "cachedFilterDisplayItems": {
                     "type": "array",
-                    "items": {}
+                    "items": {
+                        "$ref": "#/definitions/FilterLabelIdPair"
+                    }
                 },
                 "expansionStates": {
                     "description": "Changes to expansion state.",
                     "type": "array",
                     "items": {}
                 },
-                "filterExpressionMetadata": {},
+                "filterExpressionMetadata": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/FilterExpressionMetadata"
+                        },
+                        {
+                            "$ref": "#/definitions/DecomposedFilterExpressionMetadata"
+                        }
+                    ]
+                },
                 "isDrillDisabled": {
                     "description": "Indicates whether the drill feature is disabled",
                     "type": "boolean"
@@ -318,7 +512,7 @@
             "properties": {
                 "merge": {
                     "description": "ObjectDefinitions to be merged with the target.",
-                    "$ref": "../../formattingObjectDefinitions/1.3.0/schema.json#/definitions/DataViewObjectDefinitions"
+                    "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/DataViewObjectDefinitions"
                 },
                 "remove": {
                     "description": "ObjectDefinitions to be deleted from the existing instances.",
@@ -342,7 +536,7 @@
                     "type": "string"
                 },
                 "selector": {
-                    "$ref": "../../formattingObjectDefinitions/1.3.0/schema.json#/definitions/Selector",
+                    "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/Selector",
                     "description": "Scope at which to apply this change."
                 }
             },
@@ -358,7 +552,7 @@
             "additionalProperties": {
                 "type": "array",
                 "items": {
-                    "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/QueryExpressionContainer"
+                    "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer"
                 }
             }
         },
@@ -375,7 +569,7 @@
             "type": "object",
             "properties": {
                 "expr": {
-                    "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/QueryExpressionContainer",
+                    "$ref": "../../semanticQuery/1.3.0/schema.json#/definitions/QueryExpressionContainer",
                     "description": "Parameter expression."
                 },
                 "index": {
@@ -387,7 +581,18 @@
                     "type": "number"
                 },
                 "sortDirection": {
-                    "description": "If the sort direction is set, the visual is sorted by this field parameter.\nThe implication of a visual being sorted by a field parameter is as follows during parameter resolution:\n- If none of the newly projected fields exist in the sort list, apply the parameter sort direction to the first projected field and add it to the end of the sort list.\n- If all the projected fields in the sort list have the opposite sort direction as the parameter's sort direction, flip the parameter's sort direction."
+                    "description": "If the sort direction is set, the visual is sorted by this field parameter.\nThe implication of a visual being sorted by a field parameter is as follows during parameter resolution:\n- If none of the newly projected fields exist in the sort list, apply the parameter sort direction to the first projected field and add it to the end of the sort list.\n- If all the projected fields in the sort list have the opposite sort direction as the parameter's sort direction, flip the parameter's sort direction.",
+                    "type": "number",
+                    "anyOf": [
+                        {
+                            "const": 1,
+                            "description": "Ascending"
+                        },
+                        {
+                            "const": 2,
+                            "description": "Descending"
+                        }
+                    ]
                 }
             },
             "additionalProperties": false,
@@ -464,7 +669,15 @@
                     ]
                 },
                 "filterExpressionMetadata": {
-                    "description": "Additional metadata for the filter generated from highlights."
+                    "description": "Additional metadata for the filter generated from highlights.",
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/FilterExpressionMetadata"
+                        },
+                        {
+                            "$ref": "#/definitions/DecomposedFilterExpressionMetadata"
+                        }
+                    ]
                 }
             },
             "additionalProperties": false,
@@ -518,57 +731,6 @@
             },
             "additionalProperties": false
         },
-        "DecomposedIdentities": {
-            "type": "object",
-            "properties": {
-                "values": {
-                    "description": "`values` have 3 levels\noutermost level:\n - for SelectorsByColumn[], it's the number of selectors in this array\n - for FilterExpressionMetadata, it's the number of cachedValueItems.\nsecond level:\n  - for SelectorsByColumn, it is the number of scopedIdentities in the particular SelectorsByColumn\n  - for FilterExpressionMetadata, it is the number of identities in a cachedValueItem\ninnermost level:\n  - the key is the index of the column structure of scopedIdentity in `columns` list;\n  - the the value is the expressions list in one identity",
-                    "type": "array",
-                    "items": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "patternProperties": {
-                                "^[0-9]+$": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/QueryExpressionContainer"
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "columns": {
-                    "description": "Defines the set of group-on key columns.",
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/DecomposedTree<QueryExpressionContainer>"
-                    }
-                }
-            },
-            "additionalProperties": false,
-            "required": [
-                "columns",
-                "values"
-            ]
-        },
-        "DecomposedTree<QueryExpressionContainer>": {
-            "type": "object",
-            "properties": {
-                "left": {
-                    "$ref": "#/definitions/DecomposedTree<QueryExpressionContainer>"
-                },
-                "right": {
-                    "$ref": "#/definitions/DecomposedTree<QueryExpressionContainer>"
-                },
-                "value": {
-                    "$ref": "../../semanticQuery/1.2.0/schema.json#/definitions/QueryExpressionContainer"
-                }
-            },
-            "additionalProperties": false
-        },
         "SelectorsByColumn": {
             "type": "object",
             "properties": {
@@ -592,7 +754,7 @@
             "additionalProperties": {
                 "type": "array",
                 "items": {
-                    "$ref": "../../formattingObjectDefinitions/1.3.0/schema.json#/definitions/DataRepetitionSelector"
+                    "$ref": "../../formattingObjectDefinitions/1.4.0/schema.json#/definitions/DataRepetitionSelector"
                 }
             }
         },
