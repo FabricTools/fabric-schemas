@@ -1,6 +1,6 @@
 ﻿var rootFolder = Environment.CurrentDirectory;
 var subModuleFolder = Path.Combine(rootFolder, "ext");
-var itemsSourceFolder = Path.Combine(rootFolder, "ext", "fabric", "item");
+var schemasSourceFolder = Path.Combine(rootFolder, "ext", "fabric");
 
 using var git = new Repository(rootFolder, new RepositoryOptions { });
 var tags = git.Tags.Select(t => t.FriendlyName).ToArray();
@@ -22,28 +22,27 @@ if (git.RetrieveStatus("ext") == FileStatus.ModifiedInWorkdir)
     Console.WriteLine("Submodule is not up to date, updating ...");
     Commands.Stage(git, "ext");
     var author = GetSignature();
-    git.Commit("updated submodule", author, author);
+    git.Commit("updated microsoft/json-schemas", author, author);
 }
 
 var matcher = new Matcher(StringComparison.OrdinalIgnoreCase)
-    .AddInclude("*/definition/**/schema.json");
-var matchesOrdered = matcher.Execute(new DirectoryInfoWrapper(new DirectoryInfo(itemsSourceFolder)))
+    .AddInclude("**/schema.json");
+var matchesOrdered = matcher.Execute(new DirectoryInfoWrapper(new DirectoryInfo(schemasSourceFolder)))
     .Files.Select(f =>
     {
         var segments = f.Path.Split(['/', '\\'])
-            .Where(s => !s.Equals("definition", StringComparison.InvariantCultureIgnoreCase))
             .ToArray();
         var version = NuGet.Versioning.SemanticVersion.Parse(segments[segments.Length - 2]);
         return new
         {
             f.Path,
-            /* graphInstance/definition/graphDefinition/1.0.0/schema.json */
+            /* item/graphInstance/definition/graphDefinition/1.0.0/schema.json */
             Version = version,
             /* 1.0.0 */
             Target = string.Join("/", segments.Take(segments.Length - 2)),
-            /* graphInstance/dataSources */
+            /* item/graphInstance/definition/dataSources */
             Tag = $"{string.Join("-", segments.Take(segments.Length - 2))}-{version}"
-            /* graphInstance-dataSources-1.0.0 */
+            /* item-graphInstance-definition-dataSources-1.0.0 */
         };
     })
     .OrderBy(x => x.Target)
@@ -60,8 +59,8 @@ foreach (var match in matchesOrdered)
 
     Console.WriteLine($"Adding new version for {match.Path} ...");
 
-    var source = new FileInfo(Path.Combine(itemsSourceFolder, match.Path));
-    var targetPath = $"item/{match.Target}/{Path.GetFileName(match.Path)}";
+    var source = new FileInfo(Path.Combine(schemasSourceFolder, match.Path));
+    var targetPath = $"schemas/{match.Target}/{Path.GetFileName(match.Path)}";
     var target = new FileInfo(Path.Combine(rootFolder, targetPath));
     target.Directory?.Create();
 
