@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/1.0.0/schema.json",
+  "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
   "title": "ReportDefinition",
   "description": "The ReportDefinition is stored as definition.pbir. It contains metadata about the overall file structure, holds core settings, and holds a reference to the semantic model used by this report. This file is required.",
   "definitions": {
@@ -30,59 +30,11 @@
         "connectionString": {
           "title": "ConnectionString",
           "description": "The connection string referring to the remote semantic model.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "pbiServiceModelId": {
-          "title": "PbiServiceModelId",
-          "description": "The unique identifier for the target semantic model in the Microsoft Fabric service.",
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "pbiModelVirtualServerName": {
-          "title": "PbiModelVirtualServerName",
-          "description": "The virtual server name for the target semantic model in the Microsoft Fabric service.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "pbiModelDatabaseName": {
-          "title": "PbiModelDatabaseName",
-          "description": "The database name for the target semantic model in the Microsoft Fabric service.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "name": {
-          "title": "Name",
-          "description": "The name of the connection. The value of this property must be 'EntityDataSource'. This property will be removed in a future release.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "connectionType": {
-          "title": "ConnectionType",
-          "description": "The type of connection.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string"
         }
       },
       "required": [
-        "connectionString",
-        "pbiServiceModelId",
-        "pbiModelVirtualServerName",
-        "pbiModelDatabaseName",
-        "name",
-        "connectionType"
+        "connectionString"
       ]
     },
     "ReportDatasetReferenceByPath": {
@@ -110,7 +62,7 @@
   "properties": {
     "$schema": {
       "type": "string",
-      "pattern": "^https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/1.[0-9]+.[0-9]+/schema.json$"
+      "pattern": "^https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.[0-9]+.[0-9]+/schema.json$"
     },
     "version": {
       "title": "Version",
