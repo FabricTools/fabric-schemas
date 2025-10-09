@@ -42,7 +42,7 @@ var matchesOrdered = matcher.Execute(new DirectoryInfoWrapper(new DirectoryInfo(
             Target = string.Join("/", segments.Take(segments.Length - 2)),
             /* item/graphInstance/definition/dataSources */
             Tag = $"{string.Join("-", segments.Take(segments.Length - 2))}-{version}"
-            /* item/graphInstance/definition/dataSources-1.0.0 */
+            /* item-graphInstance-definition-dataSources-1.0.0 */
         };
     })
     .OrderBy(x => x.Target)
