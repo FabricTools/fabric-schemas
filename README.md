@@ -51,7 +51,7 @@ Each schema update is annotated with a corresponding tag, for instance `item-rep
 | [item/report/definition/visualConfiguration](https://github.com/FabricTools/fabric-item-schemas/commits/main/schemas/item/report/definition/visualConfiguration) | 2.2.0 |
 | [item/report/definition/visualContainer](https://github.com/FabricTools/fabric-item-schemas/commits/main/schemas/item/report/definition/visualContainer) | 2.3.0 |
 | [item/report/definition/visualContainerMobileState](https://github.com/FabricTools/fabric-item-schemas/commits/main/schemas/item/report/definition/visualContainerMobileState) | 2.2.0 |
-| [item/report/definitionProperties](https://github.com/FabricTools/fabric-item-schemas/commits/main/schemas/item/report/definitionProperties) | 1.0.0 |
+| [item/report/definitionProperties](https://github.com/FabricTools/fabric-item-schemas/commits/main/schemas/item/report/definitionProperties) | 2.0.0 |
 | [item/report/localSettings](https://github.com/FabricTools/fabric-item-schemas/commits/main/schemas/item/report/localSettings) | 1.0.0 |
 | [item/semanticModel/definitionProperties](https://github.com/FabricTools/fabric-item-schemas/commits/main/schemas/item/semanticModel/definitionProperties) | 1.0.0 |
 | [item/semanticModel/editorSettings](https://github.com/FabricTools/fabric-item-schemas/commits/main/schemas/item/semanticModel/editorSettings) | 1.0.0 |
