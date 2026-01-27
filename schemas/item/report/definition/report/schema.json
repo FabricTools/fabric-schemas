@@ -1,5 +1,5 @@
 {
-    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "Report",
     "description": "Defines a report and its pages, visuals, settings, and additional information.",
@@ -8,7 +8,7 @@
         "$schema": {
             "description": "Defines the schema to use for an item.",
             "type": "string",
-            "const": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json"
+            "const": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json"
         },
         "themeCollection": {
             "$ref": "#/definitions/ThemeCollection",
@@ -539,6 +539,20 @@
                 "customTimeoutLimit": {
                     "description": "If custom query limit is applied, this value defines the timeout limit.",
                     "type": "string"
+                },
+                "fieldParameterReportSettings": {
+                    "description": "Settings that will control the field parameter across all the visual in the report",
+                    "$ref": "#/definitions/FieldParameterReportSettings"
+                }
+            },
+            "additionalProperties": false
+        },
+        "FieldParameterReportSettings": {
+            "type": "object",
+            "properties": {
+                "skipHierarchyLevelPersistence": {
+                    "description": "If disabled, during parameter resolution, the hierarchy level and expand/collapse state of the visual won't be persisted",
+                    "type": "boolean"
                 }
             },
             "additionalProperties": false
