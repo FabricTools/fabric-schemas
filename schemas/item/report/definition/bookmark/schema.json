@@ -1,5 +1,5 @@
 {
-    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+    "$id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.0.0/schema.json",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "Bookmark",
     "description": "Defines a bookmark that captures the state of a report.",
@@ -8,7 +8,7 @@
         "$schema": {
             "description": "Defines the schema to use for an item.",
             "type": "string",
-            "const": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json"
+            "const": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.0.0/schema.json"
         },
         "displayName": {
             "description": "Display name for the bookmark.",
@@ -543,8 +543,7 @@
             "additionalProperties": false,
             "required": [
                 "object",
-                "property",
-                "selector"
+                "property"
             ]
         },
         "ProjectionState": {
